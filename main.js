@@ -93,7 +93,7 @@ function setLanguage(zh) {
   }
   $$('[data-info]').forEach(infoLabel);
   try { localStorage.setItem('jj-lang', document.documentElement.lang); } catch {}
-  document.title = t('Jia-Xian Jian 簡嘉賢 — Computer Vision & Medical AI','簡嘉賢 Jia-Xian Jian — 電腦視覺與醫療人工智慧');
+  document.title = t('Jia-Xian Jian 簡嘉賢 — Computer Vision & GPU Inference','簡嘉賢 Jia-Xian Jian — 電腦視覺與 GPU 推論最佳化');
   updateMotion();
   filter();
 }
