@@ -65,6 +65,12 @@ for (const img of $$('.figure img')) {
   });
 }
 
+const photoTitles = {
+  miccai: ['MICCAI 2026 · Strasbourg, France', 'MICCAI 2026 · 法國史特拉斯堡'],
+  cvpr: ['CVPR 2026 · Denver, Colorado', 'CVPR 2026 · 美國丹佛'],
+  aicrv: ['AI/CRV 2026 · Simon Fraser University, Canada', 'AI/CRV 2026 · 加拿大西門菲莎大學'],
+  micron: ['Micron MIMORY Awards · Silver · April 30, 2026', '美光半導體創新應用競賽銀獎 · 2026 年 4 月 30 日']
+};
 function setLanguage(zh) {
   document.documentElement.lang = zh ? 'zh-Hant' : 'en';
   const toggle = $('#language');
@@ -83,7 +89,7 @@ function setLanguage(zh) {
     button.title = t('Enlarge image', '放大圖片');
   }
   for (const button of $$('[data-photo]')) {
-    button.setAttribute('aria-label', t('View photo from ', '查看會議照片 ') + button.dataset.photo.toUpperCase() + ' 2026');
+    button.setAttribute('aria-label', t('View photo from ', '查看照片 ') + t(...photoTitles[button.dataset.photo]));
   }
   $$('[data-info]').forEach(infoLabel);
   try { localStorage.setItem('jj-lang', document.documentElement.lang); } catch {}
@@ -153,8 +159,7 @@ function show(heading, node) {
   viewer.scrollTop = 0;
 }
 const captions = {
-  miccai: ['MICCAI 2026, Strasbourg, France', 'MICCAI 2026，法國史特拉斯堡'],
-  cvpr: ['CVPR 2026, Denver, Colorado', 'CVPR 2026，美國丹佛'],
+  ...photoTitles,
   swimmers: ['Underwater recognition results · Fig. 7', '水下動作辨識結果 · 圖 7'],
   lpt: ['Vocal cord tracking · Fig. 3','聲帶追蹤比較 · 圖 3'],
 };

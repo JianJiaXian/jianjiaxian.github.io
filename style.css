@@ -95,10 +95,10 @@ html[lang=zh-Hant] .finding { line-height:1.7 }
 .news li { display:grid; grid-template-columns:5.4rem 1fr; gap:.85rem; margin:0 0 .77rem; line-height:1.55 }
 .news time { font-size:.94rem; color:var(--muted); font-variant-numeric:tabular-nums; padding-top:.15rem; white-space:nowrap }
 html[lang=zh-Hant] .news li { grid-template-columns:6.5rem 1fr; line-height:1.8 }
-.album { display:grid; grid-template-columns:1fr 1fr; gap:26px }
-.album img,.album button { display:block; width:100% }
-.album button, .figure { cursor:zoom-in }
-.album img { aspect-ratio:1.83; object-fit:cover; border-radius:4px }
+.album { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(16px,2vw,26px) }
+.album img,.album button,#micron img { display:block; width:100% }
+[data-photo], .figure { cursor:zoom-in }
+.album img,#micron img { height:auto; aspect-ratio:4/3; object-fit:cover; border-radius:4px }
 .album article:first-child img { object-position:50% 36% }
 .album h3 { margin-top:.9rem }
 .album em { display:block; font-size:.94rem; font-style:normal; font-weight:400; color:var(--muted) }
@@ -110,6 +110,8 @@ html[lang=zh-Hant] .news li { grid-template-columns:6.5rem 1fr; line-height:1.8 
 .honors { margin-top:2.3rem }
 .award { margin-bottom:1.2rem }
 .award p { margin-top:.25rem }
+#micron { display:grid; grid-template-columns:1fr min(24%,210px); gap:1.5rem; align-items:center }
+#micron .award-detail { margin-top:.55rem; font-size:.94rem; color:var(--muted) }
 footer { border-top:1px solid var(--rule); font-size:.9rem; padding:22px 0 32px; justify-content:space-between; color:var(--muted); flex-wrap:wrap; gap:8px }
 body:has(dialog[open]) { overflow:hidden }
 dialog { border:0; padding:0; max-width:94vw; max-height:94dvh; border-radius:6px; color:var(--body) }
@@ -177,6 +179,8 @@ figcaption span { flex:1 1 15rem }
   .figure img { max-height:233px }
   .resources { gap:3px 1.05rem }
   .album { grid-template-columns:1fr; row-gap:24px }
+  #micron { grid-template-columns:1fr; gap:.8rem }
+  #micron button { width:min(100%,390px) }
   .news li,html[lang=zh-Hant] .news li { display:block; margin-bottom:1.2rem }
   .news time { display:block; margin-bottom:.2rem; font-size:.9rem; font-weight:600 }
   footer { font-size:.86rem }
