@@ -7,8 +7,8 @@
 <meta name="description" content="Jia-Xian Jian is a Ph.D. student at National Cheng Kung University researching robust medical image segmentation, multimodal learning and computational pathology.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=research4">
-<script src="main.js?v=research4" defer></script>
+<link rel="stylesheet" href="style.css?v=research6">
+<script src="main.js?v=research6" defer></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -72,7 +72,7 @@
  <p id="count" class="sr-only" role="status"></p>
  <p id="none" hidden><span class="en">No matching publications.</span><span class="zh">沒有符合條件的論文。</span> <button id="reset"><span class="en">Clear filters</span><span class="zh">清除篩選</span></button></p>
 <article class="paper" id="rowavemed" data-topics="medical" data-first="yes" tabindex="-1">
- <button class="figure" data-view="rowavemed" data-credit="RoWaveMed · Fig. 3" data-link="https://openreview.net/forum?id=XvHvO7KQUZ" data-large="figures/rowavemed-results.webp" aria-label="Enlarge Input · U-Net · RoWaveMed">
+ <button class="figure" data-view="rowavemed" data-method="assets/rowavemed.webp" data-name="RoWaveMed · Architecture" data-name-zh="RoWaveMed · 模型架構" data-fig="2" data-credit="RoWaveMed · Fig. 3" data-link="https://openreview.net/forum?id=XvHvO7KQUZ" data-large="figures/rowavemed-results.webp" aria-label="Enlarge Input · U-Net · RoWaveMed">
   <img src="figures/rowavemed.webp" alt="Input · U-Net · RoWaveMed" data-zh="輸入影像、U-Net、RoWaveMed" width="1035" height="688">
   <span class="caption"><span class="en"><span class="columns"><span>Input</span><span>U-Net</span><span>RoWaveMed</span></span></span><span class="zh"><span class="columns"><span>輸入影像</span><span>U-Net</span><span>RoWaveMed</span></span></span></span>
   <span class="description" hidden><span class="en">Kvasir-SEG endoscopy images and segmentation results. Green outlines show the reference masks. Cyan shows each model’s prediction.</span><span class="zh">Kvasir-SEG 內視鏡影像與分割結果。綠線是人工標註的邊界，青色為模型預測。</span></span>
@@ -81,18 +81,18 @@
  <p class="authors" lang="en"><strong>Jia-Xian Jian</strong>, Jenq-Neng Hwang, Pau-Choo Chung</p>
  <div class="venue">AAAI 2027 · <span class="en">Accepted</span><span class="zh">已接受</span></div>
  <p class="finding"><span class="en">RoWaveMed maintained a Dice score of 0.832 at 0°, 90°, 180° and 270° on Kvasir-SEG, using 73% fewer FLOPs than U-Net.</span><span class="zh">在 Kvasir-SEG 上，每旋轉 90° 測試一次，四個方向的 Dice 都是 0.832，運算量比 U-Net 少 73%。</span></p>
- <div class="resources"><a href="https://openreview.net/forum?id=XvHvO7KQUZ"><span class="en">Paper</span><span class="zh">論文</span></a><a href="https://github.com/JianJiaXian/AAAI_RowaveMed_Codes"><span class="en">Code</span><span class="zh">程式碼</span></a><button data-cite="rowavemed">BibTeX</button><template id="bib-rowavemed">@inproceedings{jian2027rowavemed,
+ <div class="resources"><a href="https://openreview.net/forum?id=XvHvO7KQUZ"><span class="en">Paper</span><span class="zh">論文</span></a><a href="https://github.com/JianJiaXian/AAAI_RowaveMed_Codes"><span class="en">Code</span><span class="zh">程式碼</span></a><button data-approach="rowavemed"><span class="en">Architecture</span><span class="zh">模型架構</span></button><button data-cite="rowavemed">BibTeX</button><template id="bib-rowavemed">@inproceedings{jian2027rowavemed,
   title = {{RoWaveMed: Rotation-Aware Wavelet Fusion for Efficient Multimodal Medical Segmentation}},
   author = {Jia-Xian Jian and Jenq-Neng Hwang and Pau-Choo Chung},
   booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
   year = {2027},
   note = {Accepted},
   url = {https://openreview.net/forum?id=XvHvO7KQUZ}
-}</template><button data-image="rowavemed"><span class="en">Paper figure</span><span class="zh">論文原圖</span></button><button aria-expanded="false" aria-controls="summary-rowavemed" data-info="rowavemed"><span class="en">Study details</span><span class="zh">研究詳情</span></button></div></div>
+}</template><button aria-expanded="false" aria-controls="summary-rowavemed" data-info="rowavemed"><span class="en">Study details</span><span class="zh">研究詳情</span></button></div></div>
  <div class="summary" id="summary-rowavemed" hidden><h4><span class="en">Can a model trace the same lesion after a 90° rotation?</span><span class="zh">影像旋轉 90°，模型還能描出相同的病灶輪廓嗎？</span></h4><p><span class="en">RoWaveMed selects a consistent orientation, segments the image, then rotates the mask back. This keeps the prediction aligned across 90° turns.</span><span class="zh">RoWaveMed 先把影像轉到模型選定的標準方向，完成分割後再把遮罩轉回原位，讓病灶邊界在每次旋轉 90° 後仍保持一致。</span></p><p><span class="en">The worst-orientation Dice score on Kvasir-SEG was 0.832, compared with 0.817 for U-Net. RoWaveMed also used 73% fewer FLOPs.</span><span class="zh">在 Kvasir-SEG 上，四個方向中最低的 Dice 為 0.832，高於 U-Net 的 0.817，浮點運算量也減少了 73%。</span></p></div>
 </article>
 <article class="paper" id="lpt" data-topics="medical motion" data-first="no" tabindex="-1">
- <button class="figure" data-view="lpt" data-credit="Local Point Tracking · Fig. 3" data-link="https://arxiv.org/pdf/2610.38830#page=7" aria-label="Enlarge LPT · 7 sampled frames">
+ <button class="figure" data-view="lpt" data-method="figures/lpt-method.webp" data-name="Local point tracking · Pipeline" data-name-zh="聲帶定位 · 追蹤流程" data-fig="2" data-credit="Local Point Tracking · Fig. 3" data-link="https://arxiv.org/pdf/2610.38830#page=7" aria-label="Enlarge LPT · 7 sampled frames">
   <img src="figures/lpt.webp" data-gif="figures/lpt.gif" alt="LPT · 7 sampled frames" data-zh="LPT · 7 個取樣影格" width="292" height="198">
   <span class="caption"><span class="en">LPT · 7 sampled frames</span><span class="zh">LPT · 7 個取樣影格</span></span>
   <span class="description" hidden><span class="en">The cyan box tracks the vocal cords. These seven frames come from one video, sampled at uneven intervals and replayed here at a fixed pace.</span><span class="zh">青色框標示聲帶的位置。這 7 個影格取自同一段喉頭鏡影片，原始取樣間隔不一，這裡以固定速度播放。</span></span>
@@ -101,7 +101,7 @@
  <p class="authors" lang="en">Huayu Wang, Gyungmin Ko, Jung Heon Kim, <strong>Jia-Xian Jian</strong>, Dae Kon Kim, Dong Keon Lee, Hsiang-Wei Huang, Pau-Choo Chung, Linda Shapiro, Richard B. Utarnachitt, Jenq-Neng Hwang, Nathan J. White</p>
  <div class="venue">WACV 2027 · <span class="en">Accepted</span><span class="zh">已接受</span></div>
  <p class="finding"><span class="en">Tracking points on the vocal cords helps recover their location when an instrument briefly blocks the camera.</span><span class="zh">追蹤聲帶上的特徵點，讓器械短暫遮住鏡頭時，模型仍能推估聲帶的位置。</span></p>
- <div class="resources"><a href="https://arxiv.org/abs/2610.38830">arXiv</a><button data-image="lpt"><span class="en">Frame comparison</span><span class="zh">追蹤結果比較</span></button><button data-cite="lpt">BibTeX</button><template id="bib-lpt">@inproceedings{wang2027lpt,
+ <div class="resources"><a href="https://arxiv.org/abs/2610.38830">arXiv</a><button data-image="lpt"><span class="en">Frame comparison</span><span class="zh">追蹤結果比較</span></button><button data-approach="lpt"><span class="en">Pipeline</span><span class="zh">追蹤流程</span></button><button data-cite="lpt">BibTeX</button><template id="bib-lpt">@inproceedings{wang2027lpt,
   title = {{Beyond Region Memory: Local Point Tracking for Vocal Cord Localization in Video Laryngoscopy}},
   author = {Huayu Wang and Gyungmin Ko and Jung Heon Kim and Jia-Xian Jian and Dae Kon Kim and Dong Keon Lee and Hsiang-Wei Huang and Pau-Choo Chung and Linda Shapiro and Richard B. Utarnachitt and Jenq-Neng Hwang and Nathan J. White},
   booktitle = {Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision},
@@ -111,7 +111,7 @@
 }</template></div></div>
 </article>
 <article class="paper" id="medirely" data-topics="medical multimodal" data-first="yes" tabindex="-1">
- <button class="figure" data-view="medirely" data-credit="MediRely · Fig. 3" data-link="https://papers.miccai.org/miccai-2026-sat/ML-CDS2026_005.html" data-large="figures/medirely-results.webp" aria-label="Enlarge Query · Match 1 · Match 2">
+ <button class="figure" data-view="medirely" data-method="assets/medirely.webp" data-name="MediRely · Architecture" data-name-zh="MediRely · 模型架構" data-fig="2" data-credit="MediRely · Fig. 3" data-link="https://papers.miccai.org/miccai-2026-sat/ML-CDS2026_005.html" data-large="figures/medirely-results.webp" aria-label="Enlarge Query · Match 1 · Match 2">
   <img src="figures/medirely.webp" alt="Query · Match 1 · Match 2" data-zh="查詢影像、相似病例 1、相似病例 2" width="961" height="638">
   <span class="caption"><span class="en"><span class="columns"><span>Query</span><span>Match 1</span><span>Match 2</span></span></span><span class="zh"><span class="columns"><span>查詢影像</span><span>相似病例 1</span><span>相似病例 2</span></span></span></span>
   <span class="description" hidden><span class="en">Two IU X-Ray cases. Each row starts with a chest X-ray whose report is missing, followed by retrieved images and findings.</span><span class="zh">IU X-Ray 的兩組病例。每列最左邊的胸部 X 光缺少報告，右側是檢索到的影像與報告內容。</span></span>
@@ -120,38 +120,38 @@
  <p class="authors" lang="en"><strong>Jia-Xian Jian</strong>, Jenq-Neng Hwang, Pau-Choo Chung</p>
  <div class="venue">MICCAI 2026 · ML-CDS Workshop · <span class="en">Oral</span><span class="zh">口頭報告</span></div>
  <p class="finding"><span class="en">When reports were missing, retrieving similar cases raised macro AUC on IU X-Ray from 0.722 to 0.777 without retraining.</span><span class="zh">在缺少報告的情況下，透過檢索相似病例，無須重新訓練便將 IU X-Ray 的 macro AUC 從 0.722 提升到 0.777。</span></p>
- <div class="resources"><a href="https://papers.miccai.org/miccai-2026-sat/ML-CDS2026_005.html"><span class="en">Paper</span><span class="zh">論文</span></a><a href="https://github.com/JianJiaXian/MediRely_GTC"><span class="en">Demo code</span><span class="zh">展示版程式碼</span></a><button data-cite="medirely">BibTeX</button><template id="bib-medirely">@inproceedings{jian2026medirely,
+ <div class="resources"><a href="https://papers.miccai.org/miccai-2026-sat/ML-CDS2026_005.html"><span class="en">Paper</span><span class="zh">論文</span></a><a href="https://github.com/JianJiaXian/MediRely_GTC"><span class="en">Demo code</span><span class="zh">展示版程式碼</span></a><button data-approach="medirely"><span class="en">Architecture</span><span class="zh">模型架構</span></button><button data-cite="medirely">BibTeX</button><template id="bib-medirely">@inproceedings{jian2026medirely,
   title = {{MediRely: Reliability-Aware Retrieval for Robust Multimodal Clinical Decision Support}},
   author = {Jia-Xian Jian and Jenq-Neng Hwang and Pau-Choo Chung},
   booktitle = {Medical Image Computing and Computer Assisted Intervention -- MICCAI 2026 Workshops and Challenges},
   year = {2026},
   volume = {17262},
   url = {https://papers.miccai.org/miccai-2026-sat/ML-CDS2026_005.html}
-}</template><button data-image="medirely"><span class="en">Paper figure</span><span class="zh">論文原圖</span></button><button aria-expanded="false" aria-controls="summary-medirely" data-info="medirely"><span class="en">Study details</span><span class="zh">研究詳情</span></button></div></div>
+}</template><button aria-expanded="false" aria-controls="summary-medirely" data-info="medirely"><span class="en">Study details</span><span class="zh">研究詳情</span></button></div></div>
  <div class="summary" id="summary-medirely" hidden><h4><span class="en">What can a chest X-ray tell us when the report is missing?</span><span class="zh">沒有放射科報告時，胸部 X 光能提供多少資訊？</span></h4><p><span class="en">MediRely finds similar X-rays in the training set and estimates how much to rely on their reports by measuring agreement among the retrieved cases.</span><span class="zh">MediRely 從訓練集中找出相似的 X 光影像，再根據這些病例的一致性，決定預測時應採用多少來自報告的資訊。</span></p><p><span class="en">On IU X-Ray, macro AUC rose from 0.722 to 0.777 without retraining. Expected calibration error fell from 0.144 to 0.056.</span><span class="zh">無須重新訓練，IU X-Ray 的 macro AUC 從 0.722 提升至 0.777，預期校準誤差從 0.144 降至 0.056。</span></p></div>
 </article>
 <article class="paper" id="jpathgene" data-topics="medical multimodal" data-first="yes" tabindex="-1">
- <button class="figure" data-view="jpathgene" data-credit="JPathGene · Fig. 3" data-link="https://papers.miccai.org/miccai-2026-sat/MultiTab_018.html" aria-label="Enlarge Histology · Grad-CAM">
-  <img src="figures/jpathgene.webp" alt="Histology · Grad-CAM" data-zh="組織切片、Grad-CAM" width="1020" height="676">
-  <span class="caption"><span class="en"><span class="columns"><span>Histology</span><span>Grad-CAM</span></span></span><span class="zh"><span class="columns"><span>組織切片</span><span>Grad-CAM</span></span></span></span>
+ <button class="figure method-cover" data-view="jpathgene" data-method="assets/jpathgene.webp" data-name="JPathGene · Architecture" data-name-zh="JPathGene · 模型架構" data-fig="2" data-large="figures/jpathgene.webp" data-credit="JPathGene · Fig. 3" data-link="https://papers.miccai.org/miccai-2026-sat/MultiTab_018.html" aria-label="View JPathGene · Architecture">
+  <img src="assets/jpathgene.webp" alt="JPathGene · Architecture" data-zh="JPathGene · 模型架構" width="1681" height="823">
+  <span class="caption"><span class="en">JPathGene · Architecture</span><span class="zh">JPathGene · 模型架構</span></span>
   <span class="description" hidden><span class="en">Two lung adenocarcinoma cases from TCGA-LUAD. Each row pairs the tissue image with the corresponding Grad-CAM visualization from JPathGene.</span><span class="zh">取自 TCGA-LUAD 的兩個肺腺癌案例。左欄為組織切片，右欄是 JPathGene 的 Grad-CAM 視覺化結果。</span></span>
  </button>
  <div class="paper-info"><h3 lang="en"><a href="https://papers.miccai.org/miccai-2026-sat/MultiTab_018.html">JPathGene: Cross-Modal Latent Diffusion Predictive Learning between Histopathology Images and Genetic Profiles</a></h3>
  <p class="authors" lang="en"><strong>Jia-Xian Jian</strong>, Wei-Chieh Sun, Shih-Chih Lin, Fang-Yi Lin, YunTung Chu, Jenq-Neng Hwang, Pau-Choo Chung</p>
  <div class="venue">MICCAI 2026 · MultiTab Workshop · <span class="en">Poster</span><span class="zh">海報</span></div>
  <p class="finding"><span class="en">Adding histology to gene expression reduced calibration error from 0.229 to 0.094 on TCGA-BRCA while preserving an AUC of 0.954.</span><span class="zh">在 TCGA-BRCA 上，加入病理影像後，模型維持 0.954 的 AUC，校準誤差由 0.229 降至 0.094。</span></p>
- <div class="resources"><a href="https://papers.miccai.org/miccai-2026-sat/MultiTab_018.html"><span class="en">Paper</span><span class="zh">論文</span></a><a href="https://github.com/JianJiaXian/JPathGene"><span class="en">Code</span><span class="zh">程式碼</span></a><button data-cite="jpathgene">BibTeX</button><template id="bib-jpathgene">@inproceedings{jian2026jpathgene,
+ <div class="resources"><a href="https://papers.miccai.org/miccai-2026-sat/MultiTab_018.html"><span class="en">Paper</span><span class="zh">論文</span></a><a href="https://github.com/JianJiaXian/JPathGene"><span class="en">Code</span><span class="zh">程式碼</span></a><button data-observations="jpathgene"><span class="en">Histology &amp; Grad-CAM</span><span class="zh">切片與熱圖</span></button><button data-cite="jpathgene">BibTeX</button><template id="bib-jpathgene">@inproceedings{jian2026jpathgene,
   title = {{JPathGene: Cross-Modal Latent Diffusion Predictive Learning between Histopathology Images and Genetic Profiles}},
   author = {Jia-Xian Jian and Wei-Chieh Sun and Shih-Chih Lin and Fang-Yi Lin and YunTung Chu and Jenq-Neng Hwang and Pau-Choo Chung},
   booktitle = {Medical Image Computing and Computer Assisted Intervention -- MICCAI 2026 Workshops and Challenges},
   year = {2026},
   volume = {17263},
   url = {https://papers.miccai.org/miccai-2026-sat/MultiTab_018.html}
-}</template><button data-image="jpathgene"><span class="en">Paper figure</span><span class="zh">論文原圖</span></button><button aria-expanded="false" aria-controls="summary-jpathgene" data-info="jpathgene"><span class="en">Study details</span><span class="zh">研究詳情</span></button></div></div>
+}</template><button aria-expanded="false" aria-controls="summary-jpathgene" data-info="jpathgene"><span class="en">Study details</span><span class="zh">研究詳情</span></button></div></div>
  <div class="summary" id="summary-jpathgene" hidden><h4><span class="en">When does a tissue image add information beyond gene expression?</span><span class="zh">有了基因表現資料，病理影像還能提供哪些資訊？</span></h4><p><span class="en">A single tissue pattern can correspond to several genetic profiles. JPathGene models this uncertainty with latent diffusion and uses it to weight the image evidence.</span><span class="zh">同一種組織型態可能對應多種基因表現。JPathGene 透過潛在擴散模型估計這種不確定性，據此調整影像資訊在預測中的權重。</span></p><p><span class="en">On TCGA-BRCA, the model matched the gene-only AUC of 0.954 and reduced expected calibration error from 0.229 to 0.094.</span><span class="zh">在 TCGA-BRCA 上，模型維持了僅用基因資訊時的 0.954 AUC，並將預期校準誤差由 0.229 降至 0.094。</span></p></div>
 </article>
 <article class="paper" id="agreement" data-topics="medical" data-first="yes" tabindex="-1">
- <button class="figure" data-view="agreement" data-credit="Equal Accuracy, Unequal Agreement · Fig. 3" data-link="https://papers.miccai.org/miccai-2026-sat/FAIMI-BRIDGE-EPIMI_026.html" data-large="figures/agreement-results.webp" aria-label="Enlarge Chest CT and nodule close-ups">
+ <button class="figure" data-view="agreement" data-method="assets/agreement.webp" data-name="Clinician–AI agreement · Study overview" data-name-zh="醫師與 AI 判讀一致性 · 研究概念" data-fig="1" data-credit="Equal Accuracy, Unequal Agreement · Fig. 3" data-link="https://papers.miccai.org/miccai-2026-sat/FAIMI-BRIDGE-EPIMI_026.html" data-large="figures/agreement-results.webp" aria-label="Enlarge Chest CT and nodule close-ups">
   <img src="figures/agreement.webp" alt="Chest CT and nodule close-ups" data-zh="胸部 CT 與結節局部放大圖" width="892" height="593">
   <span class="caption"><span class="en">Chest CT and nodule close-ups</span><span class="zh">胸部 CT 與結節局部放大圖</span></span>
   <span class="description" hidden><span class="en">Lung nodules in patients aged 70 or older. The top row shows cases in which radiologists agreed but the AI differed. The bottom row shows agreement between the AI and readers.</span><span class="zh">70 歲以上病人的肺結節判讀。上排為醫師彼此判讀一致、AI 判讀不同的案例，下排則是 AI 與醫師判讀一致的案例。</span></span>
@@ -160,27 +160,27 @@
  <p class="authors" lang="en"><strong>Jia-Xian Jian</strong>, Ying-Yuan Chen, Pau-Choo Chung</p>
  <div class="venue">MICCAI 2026 · FAIMI–BRIDGE–EPIMI Workshop · <span class="en">Oral</span><span class="zh">口頭報告</span></div>
  <p class="finding"><span class="en">Across age groups, a small AUROC gap (0.04) masked a larger difference in how closely AI agreed with radiologists (EAD 0.24).</span><span class="zh">年齡組間的 AUROC 僅相差 0.04，但進一步比對 AI 和醫師的判讀後，發現超額一致性差距（EAD）達 0.24。</span></p>
- <div class="resources"><a href="https://papers.miccai.org/miccai-2026-sat/FAIMI-BRIDGE-EPIMI_026.html"><span class="en">Paper</span><span class="zh">論文</span></a><a href="https://github.com/JianJiaXian/Equal-Accuracy-Unequal-Agreement"><span class="en">Code</span><span class="zh">程式碼</span></a><button data-cite="agreement">BibTeX</button><template id="bib-agreement">@inproceedings{jian2026agreement,
+ <div class="resources"><a href="https://papers.miccai.org/miccai-2026-sat/FAIMI-BRIDGE-EPIMI_026.html"><span class="en">Paper</span><span class="zh">論文</span></a><a href="https://github.com/JianJiaXian/Equal-Accuracy-Unequal-Agreement"><span class="en">Code</span><span class="zh">程式碼</span></a><button data-approach="agreement"><span class="en">Study overview</span><span class="zh">研究概念</span></button><button data-cite="agreement">BibTeX</button><template id="bib-agreement">@inproceedings{jian2026agreement,
   title = {{Equal Accuracy, Unequal Agreement: Auditing Clinician–AI Agreement Fairness in Lung Nodule CT}},
   author = {Jia-Xian Jian and Ying-Yuan Chen and Pau-Choo Chung},
   booktitle = {Medical Image Computing and Computer Assisted Intervention -- MICCAI 2026 Workshops and Challenges},
   year = {2026},
   volume = {17279},
   url = {https://papers.miccai.org/miccai-2026-sat/FAIMI-BRIDGE-EPIMI_026.html}
-}</template><button data-image="agreement"><span class="en">Paper figure</span><span class="zh">論文原圖</span></button><button aria-expanded="false" aria-controls="summary-agreement" data-info="agreement"><span class="en">Study details</span><span class="zh">研究詳情</span></button></div></div>
+}</template><button aria-expanded="false" aria-controls="summary-agreement" data-info="agreement"><span class="en">Study details</span><span class="zh">研究詳情</span></button></div></div>
  <div class="summary" id="summary-agreement" hidden><h4><span class="en">Can similar accuracy hide differences in clinician–AI agreement?</span><span class="zh">準確率相近，模型與醫師的判斷就一樣接近嗎？</span></h4><p><span class="en">We compared model predictions with individual radiologists’ ratings, accounting for how often radiologists agreed with one another within each age group.</span><span class="zh">我們先計算各年齡層中醫師彼此的判讀一致性，再比對模型預測和每位放射科醫師的評分。</span></p><p><span class="en">The full cohort included 2,650 nodules from 875 patients. Age was available for 517 nodules from 189 patients. In this subset, the AUROC gap was 0.04 and excess agreement disparity (EAD) was 0.24 (95% CI 0.09–0.44).</span><span class="zh">整體資料涵蓋 875 位病人的 2,650 顆肺結節。其中有年齡紀錄的 189 位病人、517 顆肺結節用於年齡分析。組間 AUROC 差距為 0.04，超額一致性差距（EAD）為 0.24（95% 信賴區間 0.09–0.44）。</span></p></div>
 </article>
 <article class="paper" id="prism" data-topics="motion" data-first="no" tabindex="-1">
- <button class="figure" data-view="prism" data-credit="PRISM · MSLR 2026" data-link="https://openaccess.thecvf.com/content/CVPR2026W/MSLR/html/Wang_PRISM_at_SignEval_2026_Privacy-Preserving_Radar-Based_Italian_Sign_Language_Recognition_CVPRW_2026_paper.html" data-large="figures/prism-results.webp" aria-label="Enlarge Radar range–time maps">
-  <img src="figures/prism.webp" alt="Radar range–time maps" data-zh="雷達距離時間圖" width="640" height="340">
-  <span class="caption"><span class="en">Radar range–time maps</span><span class="zh">雷達距離時間圖</span></span>
+ <button class="figure method-cover" data-view="prism" data-method="figures/prism-method.webp" data-name="PRISM · Architecture" data-name-zh="PRISM · 模型架構" data-fig="2" data-credit="PRISM · MSLR 2026" data-link="https://openaccess.thecvf.com/content/CVPR2026W/MSLR/html/Wang_PRISM_at_SignEval_2026_Privacy-Preserving_Radar-Based_Italian_Sign_Language_Recognition_CVPRW_2026_paper.html" data-large="figures/prism-results.webp" aria-label="View PRISM · Architecture">
+  <img src="figures/prism-method.webp" alt="PRISM · Architecture" data-zh="PRISM · 模型架構" width="1508" height="647">
+  <span class="caption"><span class="en">PRISM · Architecture</span><span class="zh">PRISM · 模型架構</span></span>
   <span class="description" hidden><span class="en">Range–time maps from two Italian Sign Language samples. Each row shows the same gesture measured by different radar channels.</span><span class="zh">兩個義大利手語樣本的距離時間圖。每一列呈現不同雷達通道對相同手勢的量測結果。</span></span>
  </button>
  <div class="paper-info"><h3 lang="en"><a href="https://openaccess.thecvf.com/content/CVPR2026W/MSLR/html/Wang_PRISM_at_SignEval_2026_Privacy-Preserving_Radar-Based_Italian_Sign_Language_Recognition_CVPRW_2026_paper.html">PRISM at SignEval 2026: Privacy-Preserving Radar-Based Italian Sign Language Recognition via ConvNeXt and Ensemble Learning</a></h3>
  <p class="authors" lang="en">Huayu Wang, Zhiwei Tan, <strong>Jia-Xian Jian</strong>, Simon Zou, Shiqi Huang, Pau-Choo Chung, Jenq-Neng Hwang</p>
  <div class="venue">CVPR 2026 · MSLR Workshop · pp. 10622–10630</div>
  <p class="finding"><span class="en">Using only radar, PRISM recognized 126 Italian signs with 90.09% top-1 accuracy on the private Multi-MeDaLIS test set.</span><span class="zh">PRISM 只用雷達訊號辨識 126 種義大利手語詞彙，在 Multi-MeDaLIS 非公開測試集達到 90.09% 的 top-1 準確率。</span></p>
- <div class="resources"><a href="https://openaccess.thecvf.com/content/CVPR2026W/MSLR/html/Wang_PRISM_at_SignEval_2026_Privacy-Preserving_Radar-Based_Italian_Sign_Language_Recognition_CVPRW_2026_paper.html"><span class="en">Paper</span><span class="zh">論文</span></a><button data-cite="prism">BibTeX</button><template id="bib-prism">@inproceedings{wang2026prism,
+ <div class="resources"><a href="https://openaccess.thecvf.com/content/CVPR2026W/MSLR/html/Wang_PRISM_at_SignEval_2026_Privacy-Preserving_Radar-Based_Italian_Sign_Language_Recognition_CVPRW_2026_paper.html"><span class="en">Paper</span><span class="zh">論文</span></a><button data-observations="prism"><span class="en">Radar samples</span><span class="zh">雷達樣本</span></button><button data-cite="prism">BibTeX</button><template id="bib-prism">@inproceedings{wang2026prism,
   title = {{PRISM at SignEval 2026: Privacy-Preserving Radar-Based Italian Sign Language Recognition via ConvNeXt and Ensemble Learning}},
   author = {Huayu Wang and Zhiwei Tan and Jia-Xian Jian and Simon Zou and Shiqi Huang and Pau-Choo Chung and Jenq-Neng Hwang},
   booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops},
@@ -190,7 +190,7 @@
 }</template></div></div>
 </article>
 <article class="paper" id="anomaly" data-topics="anomaly" data-first="no" tabindex="-1">
- <button class="figure" data-view="anomaly" data-credit="BSSRS · Fig. 2" data-link="https://openaccess.thecvf.com/content/CVPR2026W/SVC/papers/Lin_Bridging_Semantic_and_Structural_Manifolds_Zero-Shot_Single-Temporal_Anomaly_Detection_in_CVPRW_2026_paper.pdf#page=5" data-large="figures/anomaly-results.webp" aria-label="Enlarge Image, reference mask and heatmap">
+ <button class="figure" data-view="anomaly" data-method="figures/anomaly-method.webp" data-name="BSSRS · Architecture" data-name-zh="BSSRS · 模型架構" data-fig="1" data-credit="BSSRS · Fig. 2" data-link="https://openaccess.thecvf.com/content/CVPR2026W/SVC/papers/Lin_Bridging_Semantic_and_Structural_Manifolds_Zero-Shot_Single-Temporal_Anomaly_Detection_in_CVPRW_2026_paper.pdf#page=5" data-large="figures/anomaly-results.webp" aria-label="Enlarge Image, reference mask and heatmap">
   <img src="figures/anomaly.webp" alt="Image, reference mask and heatmap" data-zh="原始影像、標註遮罩與熱圖" width="416" height="315">
   <span class="caption"><span class="en">Image, reference mask and heatmap</span><span class="zh">原始影像、標註遮罩與熱圖</span></span>
   <span class="description" hidden><span class="en">From top to bottom, each column shows an overhead image, its reference mask and the predicted anomaly heatmap. The complete figure includes WHU and LEVIR examples.</span><span class="zh">每一欄由上而下依序為遙測影像、人工標註遮罩與模型預測的異常熱圖。完整圖片包含 WHU 與 LEVIR 的案例。</span></span>
@@ -199,7 +199,7 @@
  <p class="authors" lang="en">Shih-Chih Lin, <strong>Jia-Xian Jian</strong>, YunTung Chu, Wei-Chieh Sun, Fang-Yi Lin</p>
  <div class="venue">CVPR 2026 · SVC Workshop · pp. 1272–1280</div>
  <p class="finding"><span class="en">The method locates anomalies in a single remote sensing image without needing an earlier image of the same scene.</span><span class="zh">只需一張遙測影像就能定位異常區域，無須同一地點的歷史影像。</span></p>
- <div class="resources"><a href="https://openaccess.thecvf.com/content/CVPR2026W/SVC/papers/Lin_Bridging_Semantic_and_Structural_Manifolds_Zero-Shot_Single-Temporal_Anomaly_Detection_in_CVPRW_2026_paper.pdf"><span class="en">Paper</span><span class="zh">論文</span></a><button data-cite="anomaly">BibTeX</button><template id="bib-anomaly">@inproceedings{lin2026anomaly,
+ <div class="resources"><a href="https://openaccess.thecvf.com/content/CVPR2026W/SVC/papers/Lin_Bridging_Semantic_and_Structural_Manifolds_Zero-Shot_Single-Temporal_Anomaly_Detection_in_CVPRW_2026_paper.pdf"><span class="en">Paper</span><span class="zh">論文</span></a><button data-approach="anomaly"><span class="en">Architecture</span><span class="zh">模型架構</span></button><button data-cite="anomaly">BibTeX</button><template id="bib-anomaly">@inproceedings{lin2026anomaly,
   title = {{Bridging Semantic and Structural Manifolds: Zero-Shot Single-Temporal Anomaly Detection in Remote Sensing}},
   author = {Shih-Chih Lin and Jia-Xian Jian and YunTung Chu and Wei-Chieh Sun and Fang-Yi Lin},
   booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops},
@@ -209,16 +209,16 @@
 }</template></div></div>
 </article>
 <article class="paper" id="pediatric" data-topics="medical multimodal" data-first="yes" tabindex="-1">
- <button class="figure" data-view="pediatric" data-credit="Pediatric brain tumor segmentation · Fig. 3" data-link="https://doi.org/10.1109/ISBI61048.2026.11515316" data-large="figures/pediatric-results.webp" aria-label="Enlarge T1c MRI · Prediction · Reference">
-  <img src="figures/pediatric.webp" alt="T1c MRI · Prediction · Reference" data-zh="T1c 影像、模型預測、人工標註" width="876" height="721">
-  <span class="caption"><span class="en"><span class="columns"><span>T1c MRI</span><span>Prediction</span><span>Reference</span></span></span><span class="zh"><span class="columns"><span>T1c 影像</span><span>模型預測</span><span>人工標註</span></span></span></span>
+ <button class="figure method-cover" data-view="pediatric" data-method="figures/pediatric-method.webp" data-name="3D SegResNet · Architecture" data-name-zh="3D SegResNet · 模型架構" data-fig="2" data-credit="Pediatric brain tumor segmentation · Fig. 3" data-link="https://doi.org/10.1109/ISBI61048.2026.11515316" data-large="figures/pediatric-results.webp" aria-label="View 3D SegResNet · Architecture">
+  <img src="figures/pediatric-method.webp" alt="3D SegResNet · Architecture" data-zh="3D SegResNet · 模型架構" width="1460" height="698">
+  <span class="caption"><span class="en">3D SegResNet · Architecture</span><span class="zh">3D SegResNet · 模型架構</span></span>
   <span class="description" hidden><span class="en">Two cases from BraTS-PEDs. Each row shows a T1c MRI, tumor subregions, the segmentation result and the reference annotation.</span><span class="zh">兩個 BraTS-PEDs 案例。每一列由左至右為 T1c 磁振影像、腫瘤各分區、模型分割結果與人工標註。</span></span>
  </button>
  <div class="paper-info"><h3 lang="en"><a href="https://doi.org/10.1109/ISBI61048.2026.11515316">Robust Pediatric Brain Tumor Segmentation: Evaluating Modality Importance and Resilience in Missing-Modality Scenarios</a></h3>
  <p class="authors" lang="en"><strong>Jia-Xian Jian</strong>, Shih-Chih Lin, Wei-Chieh Sun</p>
  <div class="venue">IEEE ISBI 2026 Workshop · pp. 1–4</div>
  <p class="finding"><span class="en">In BraTS-PEDs 2023, T2-FLAIR helped delineate the whole tumor, while contrast-enhanced T1 was important for the enhancing region.</span><span class="zh">在 BraTS-PEDs 2023 中，T2-FLAIR 有助於勾勒完整腫瘤，對比增強 T1 則對辨識增強區域特別重要。</span></p>
- <div class="resources"><a href="https://doi.org/10.1109/ISBI61048.2026.11515316"><span class="en">Paper</span><span class="zh">論文</span></a><button data-cite="pediatric">BibTeX</button><template id="bib-pediatric">@inproceedings{jian2026pediatric,
+ <div class="resources"><a href="https://doi.org/10.1109/ISBI61048.2026.11515316"><span class="en">Paper</span><span class="zh">論文</span></a><button data-observations="pediatric"><span class="en">Segmentation results</span><span class="zh">分割結果</span></button><button data-cite="pediatric">BibTeX</button><template id="bib-pediatric">@inproceedings{jian2026pediatric,
   title = {{Robust Pediatric Brain Tumor Segmentation: Evaluating Modality Importance and Resilience in Missing-Modality Scenarios}},
   author = {Jia-Xian Jian and Shih-Chih Lin and Wei-Chieh Sun},
   booktitle = {IEEE International Symposium on Biomedical Imaging Workshops},
@@ -229,16 +229,16 @@
 }</template></div></div>
 </article>
 <article class="paper" id="engraving" data-topics="industrial" data-first="no" tabindex="-1">
- <button class="figure" data-view="engraving" data-credit="Lee, Wang &amp; Jian · Applied Sciences, Fig. 2" data-link="https://www.mdpi.com/2076-3417/15/22/11925#fig2-applsci-15-11925" data-large="figures/engraving-results.webp" aria-label="Enlarge Anodized aluminum samples">
-  <img src="figures/engraving.webp" alt="Anodized aluminum samples" data-zh="陽極處理鋁合金試片" width="664" height="658">
-  <span class="caption"><span class="en">Anodized aluminum samples</span><span class="zh">陽極處理鋁合金試片</span></span>
+ <button class="figure method-cover" data-view="engraving" data-method="figures/engraving-method.webp" data-name="Laser engraving · Optimization workflow" data-name-zh="雷射雕刻 · 最佳化流程" data-fig="4" data-credit="Lee, Wang &amp; Jian · Applied Sciences, Fig. 2" data-link="https://www.mdpi.com/2076-3417/15/22/11925#fig2-applsci-15-11925" data-large="figures/engraving-results.webp" aria-label="View Laser engraving · Optimization workflow">
+  <img src="figures/engraving-method.webp" alt="Laser engraving · Optimization workflow" data-zh="雷射雕刻 · 最佳化流程" width="1500" height="836">
+  <span class="caption"><span class="en">Laser engraving · Optimization workflow</span><span class="zh">雷射雕刻 · 最佳化流程</span></span>
   <span class="description" hidden><span class="en">Four surface colors produced by laser engraving on anodized 6061 aluminum.</span><span class="zh">以雷射雕刻陽極處理的 6061 鋁合金，呈現四種試片表面色澤。</span></span>
  </button>
  <div class="paper-info"><h3 lang="en"><a href="https://www.mdpi.com/2076-3417/15/22/11925">Advanced Parameter Optimization for Laser Engraving Machines via Genetic Algorithms</a></h3>
  <p class="authors" lang="en">Chen-Yu Lee, Chuin-Mu Wang, <strong>Jia-Xian Jian</strong></p>
  <div class="venue">Applied Sciences · 15(22), 11925 · 2025</div>
  <p class="finding"><span class="en">A genetic algorithm searches for combinations of laser power, speed and frequency that balance engraving quality and processing time.</span><span class="zh">以基因演算法搜尋雷射功率、速度與頻率的組合，兼顧雕刻品質與加工時間。</span></p>
- <div class="resources"><a href="https://www.mdpi.com/2076-3417/15/22/11925"><span class="en">Paper</span><span class="zh">論文</span></a><button data-cite="engraving">BibTeX</button><template id="bib-engraving">@article{lee2025engraving,
+ <div class="resources"><a href="https://www.mdpi.com/2076-3417/15/22/11925"><span class="en">Paper</span><span class="zh">論文</span></a><button data-observations="engraving"><span class="en">Surface samples</span><span class="zh">試片實拍</span></button><button data-cite="engraving">BibTeX</button><template id="bib-engraving">@article{lee2025engraving,
   title = {{Advanced Parameter Optimization for Laser Engraving Machines via Genetic Algorithms}},
   author = {Chen-Yu Lee and Chuin-Mu Wang and Jia-Xian Jian},
   journal = {Applied Sciences},
@@ -251,54 +251,58 @@
 }</template></div></div>
 </article>
 <article class="paper" id="capsule" data-topics="industrial anomaly" data-first="no" tabindex="-1">
- <button class="figure" data-view="capsule" data-credit="Mx. Granger · Clindamycin · CC0" data-link="https://commons.wikimedia.org/wiki/File:Clindamycin.jpg" aria-label="Enlarge Illustrative photo · Capsules">
-  <img src="figures/capsule.webp" alt="Illustrative photo · Capsules" data-zh="情境示例 · 膠囊實拍" width="740" height="676">
-  <span class="caption"><span class="en">Illustrative photo · Capsules</span><span class="zh">情境示例 · 膠囊實拍</span></span>
-  <span class="description" hidden><span class="en">A photograph of intact capsules for visual context. It does not show a sample or a detection result from this study.</span><span class="zh">這張實拍照供辨識膠囊外觀，並非研究的檢測樣本或實驗結果。</span></span>
+ <button class="figure" data-view="capsule" data-method="figures/capsule-method.webp" data-name="Capsule inspection · Training pipeline" data-name-zh="膠囊檢測 · 訓練流程" data-fig="2" data-credit="Wang et al. · BCD 2023, Fig. 3" data-link="https://doi.org/10.1109/BCD57833.2023.10466345" aria-label="View image. YOLOv7 and YOLOv8 on the same capsule">
+  <img src="figures/capsule.webp?v=paper" alt="YOLOv7 and YOLOv8 on the same capsule" data-zh="同一顆膠囊的 YOLOv7 與 YOLOv8 偵測結果" width="815" height="524">
+  <span class="caption"><span class="columns"><span>YOLOv7</span><span>YOLOv8</span></span></span>
+  <span class="description" hidden><span class="en">YOLOv7 (left) and YOLOv8 (right) inspect the same capsule. The YOLOv8 output marks a small bubble and a larger hazy region.</span><span class="zh">左邊為 YOLOv7，右邊為 YOLOv8。兩個模型檢查同一顆膠囊，右圖可見 YOLOv8 標出的微小氣泡和較大範圍的霧化區。</span></span>
  </button>
- <div class="paper-info"><h3 lang="en"><a href="https://dblp.org/rec/conf/bcd/WangCWJTH23">Image Recognition Technology for Abnormal Capsule Detection</a></h3>
+ <div class="paper-info"><h3 lang="en"><a href="https://doi.org/10.1109/BCD57833.2023.10466345">Image Recognition Technology for Abnormal Capsule Detection</a></h3>
  <p class="authors" lang="en">Chuin-Mu Wang, Shao-Wei Chu, Yen-Ching Wu, <strong>Jia-Xian Jian</strong>, Ming-Yu Tsai, Meng-Fen Huang</p>
  <div class="venue">IEEE/ACIS BCD 2023 · pp. 378–381</div>
- <p class="finding"><span class="en">The study explores how image recognition can flag individual capsules with visible defects during inspection.</span><span class="zh">研究如何透過影像辨識，在檢查過程中找出外觀異常的膠囊。</span></p>
- <div class="resources"><a href="https://dblp.org/rec/conf/bcd/WangCWJTH23">DBLP</a><button data-cite="capsule">BibTeX</button><template id="bib-capsule">@inproceedings{wang2023capsule,
+ <p class="finding"><span class="en">YOLOv8 achieved 96.2% mean average precision across four capsule defects, including cracks, haze, bubbles and star-shaped marks.</span><span class="zh">YOLOv8 辨識裂痕、霧化、氣泡與星狀瑕疵，四類瑕疵的 mAP 達 96.2%。</span></p>
+ <div class="resources"><a href="https://doi.org/10.1109/BCD57833.2023.10466345"><span class="en">Paper</span><span class="zh">論文</span></a><a href="https://dblp.org/rec/conf/bcd/WangCWJTH23">DBLP</a><button data-approach="capsule"><span class="en">Training pipeline</span><span class="zh">訓練流程</span></button><button data-cite="capsule">BibTeX</button><template id="bib-capsule">@inproceedings{wang2023capsule,
   title = {{Image Recognition Technology for Abnormal Capsule Detection}},
   author = {Chuin-Mu Wang and Shao-Wei Chu and Yen-Ching Wu and Jia-Xian Jian and Ming-Yu Tsai and Meng-Fen Huang},
   booktitle = {IEEE/ACIS International Conference on Big Data, Cloud Computing, and Data Science},
   year = {2023},
   pages = {378--381},
-  url = {https://dblp.org/rec/conf/bcd/WangCWJTH23}
-}</template></div></div>
+  doi = {10.1109/BCD57833.2023.10466345},
+  url = {https://doi.org/10.1109/BCD57833.2023.10466345}
+}</template><button aria-expanded="false" aria-controls="summary-capsule" data-info="capsule"><span class="en">Study details</span><span class="zh">研究詳情</span></button></div></div>
+ <div class="summary" id="summary-capsule" hidden><h4><span class="en">Which defects were hardest to detect?</span><span class="zh">哪一類膠囊瑕疵最難偵測？</span></h4><p><span class="en">We compared YOLOv7 and YOLOv8 on the same test images. Bubbles had the lowest average precision for both models. YOLOv8 reached 90.3% AP for bubbles and 98.9% for cracks.</span><span class="zh">我們用同一批測試影像評估 YOLOv7 與 YOLOv8。兩個模型都是氣泡的平均精確率最低。以 YOLOv8 為例，氣泡的 AP 為 90.3%，裂痕則為 98.9%。</span></p></div>
 </article>
 <article class="paper" id="gear" data-topics="industrial anomaly" data-first="yes" tabindex="-1">
- <button class="figure" data-view="gear" data-credit="Parchaco · Double-helical gear · CC0" data-link="https://commons.wikimedia.org/wiki/File:Double-helical_gear.jpg" aria-label="Enlarge Illustrative photo · Gears">
-  <img src="figures/gear.webp" alt="Illustrative photo · Gears" data-zh="情境示例 · 齒輪實拍" width="880" height="587">
-  <span class="caption"><span class="en">Illustrative photo · Gears</span><span class="zh">情境示例 · 齒輪實拍</span></span>
-  <span class="description" hidden><span class="en">A photograph of double-helical gears for visual context. It does not show the gear samples or inspection results from this study.</span><span class="zh">以雙斜齒輪的實拍照呈現齒輪結構，並非研究使用的樣本或檢測結果。</span></span>
+ <button class="figure" data-view="gear" data-method="figures/gear-method.webp" data-name="Gear inspection · Inspection pipeline" data-name-zh="齒輪 · 檢測流程" data-fig="3" data-credit="Jian &amp; Wang · SNPD 2022, Figs. 7–8" data-link="https://doi.org/10.1109/SNPD54884.2022.10051817" aria-label="View image. Gear inspection · Figs. 7–8">
+  <img src="figures/gear.webp?v=paper" alt="Gear inspection · Figs. 7–8" data-zh="齒輪瑕疵判定 · 圖 7、8" width="544" height="378">
+  <span class="caption"><span class="en">Gear inspection · Figs. 7–8</span><span class="zh">齒輪瑕疵判定 · 圖 7、8</span></span>
+  <span class="description" hidden><span class="en">The left and upper-right examples show defective gears. The lower-right image shows a gear classified as normal. The model reports the affected teeth and gaps for inspection.</span><span class="zh">左圖與右上圖為瑕疵齒輪，右下圖為判定正常的齒輪。系統標出相關齒形與齒距的編號，供檢測人員複查。</span></span>
  </button>
- <div class="paper-info"><h3 lang="en"><a href="https://dblp.org/rec/conf/snpd/JianW22">Deep Learning Used to Detect Gear Inspection</a></h3>
+ <div class="paper-info"><h3 lang="en"><a href="https://doi.org/10.1109/SNPD54884.2022.10051817">Deep Learning Used to Detect Gear Inspection</a></h3>
  <p class="authors" lang="en"><strong>Jia-Xian Jian</strong>, Chuin-Mu Wang</p>
  <div class="venue">IEEE/ACIS SNPD Winter 2022 · pp. 216–219</div>
- <p class="finding"><span class="en">The inspection system checks gear teeth, tooth spacing and the central bore for defects.</span><span class="zh">透過深度學習檢查齒輪的齒形、齒距及中心孔是否有瑕疵。</span></p>
- <div class="resources"><a href="https://dblp.org/rec/conf/snpd/JianW22">DBLP</a><button data-cite="gear">BibTeX</button><template id="bib-gear">@inproceedings{jian2022gear,
+ <p class="finding"><span class="en">Combining ResNet, YOLOv4 and U-Net, the system detected gear defects with about 91% accuracy on 186 images.</span><span class="zh">結合 ResNet、YOLOv4 和 U-Net，在 186 張齒輪影像上，瑕疵判定準確率約為 91%。</span></p>
+ <div class="resources"><a href="https://doi.org/10.1109/SNPD54884.2022.10051817"><span class="en">Paper</span><span class="zh">論文</span></a><a href="https://dblp.org/rec/conf/snpd/JianW22">DBLP</a><button data-approach="gear"><span class="en">Inspection pipeline</span><span class="zh">檢測流程</span></button><button data-cite="gear">BibTeX</button><template id="bib-gear">@inproceedings{jian2022gear,
   title = {{Deep Learning Used to Detect Gear Inspection}},
   author = {Jia-Xian Jian and Chuin-Mu Wang},
   booktitle = {IEEE/ACIS International Conference on Software Engineering, Artificial Intelligence, Networking and Parallel/Distributed Computing Winter},
   year = {2022},
   pages = {216--219},
-  url = {https://dblp.org/rec/conf/snpd/JianW22}
-}</template></div></div>
+  doi = {10.1109/SNPD54884.2022.10051817},
+  url = {https://doi.org/10.1109/SNPD54884.2022.10051817}
+}</template><button aria-expanded="false" aria-controls="summary-gear" data-info="gear"><span class="en">Study details</span><span class="zh">研究詳情</span></button></div></div>
+ <div class="summary" id="summary-gear" hidden><h4><span class="en">How can the system distinguish a defect from a tooth cut off by the camera?</span><span class="zh">如何避免把畫面邊緣不完整的輪齒誤判為瑕疵？</span></h4><p><span class="en">ResNet checks whether the entire gear is visible. For partial views, the system excludes teeth and gaps cut off at the image boundary. YOLOv4 locates each remaining region, and U-Net segments its profile. The system then compares the profile area with the average to flag defects.</span><span class="zh">ResNet 先判斷齒輪是否完整入鏡，再排除畫面邊界截斷的輪齒與間隙。YOLOv4 定位待測區域後，U-Net 分割輪廓，最後比較輪廓面積與平均值來判定瑕疵。</span></p></div>
 </article>
 <article class="paper" id="swimmers" data-topics="motion" data-first="yes" tabindex="-1">
- <button class="figure" data-view="swimmers" data-credit="DrownAI · GitHub" data-link="https://github.com/JianJiaXian/DrownAI" aria-label="Enlarge DrownAI · Underwater demo">
-  <img src="figures/swimmers.webp" data-gif="figures/swimmers.gif" alt="DrownAI · Underwater demo" data-zh="DrownAI · 水下實測" width="640" height="360">
-  <span class="caption"><span class="en">DrownAI · Underwater demo</span><span class="zh">DrownAI · 水下實測</span></span>
-  <span class="description" hidden><span class="en">An excerpt from the public DrownAI demonstration. The overlay tracks the swimmer’s pose and displays the model’s classification during the sequence.</span><span class="zh">取自 DrownAI 公開展示的水下攝影片段。畫面上疊加了泳者姿態、追蹤框與模型的分類結果。</span></span>
+ <button class="figure" data-view="swimmers" data-method="figures/swimmers-method.webp" data-name="Drowning recognition · Pipeline" data-name-zh="溺水動作 · 辨識流程" data-fig="4" data-credit="DrownAI · GitHub" data-link="https://github.com/JianJiaXian/DrownAI" aria-label="View image. DrownAI · Underwater pose tracking">
+  <img src="figures/swimmers.webp?v=paper" data-gif="figures/swimmers.gif?v=front" alt="DrownAI · Underwater pose tracking" data-zh="DrownAI · 水下姿態追蹤" width="640" height="360">
+  <span class="caption"><span class="en">DrownAI · Underwater pose tracking</span><span class="zh">DrownAI · 水下姿態追蹤</span></span>
+  <span class="description" hidden><span class="en">Underwater footage from DrownAI shows simulated pool activity. The overlays track body joints and show the model’s predictions. Switch views to see a separate recording from the side.</span><span class="zh">DrownAI 的泳池模擬實測影片。畫面顯示人體關節位置與模型預測，可切換正面及側面兩段不同的水下錄影。</span></span>
  </button>
  <div class="paper-info"><h3 lang="en"><a href="https://doi.org/10.1109/SNPD51163.2021.9704884">Deep Learning Used to Recognition Swimmers Drowning</a></h3>
  <p class="authors" lang="en"><strong>Jia-Xian Jian</strong>, Chuin-Mu Wang</p>
  <div class="venue">IEEE/ACIS SNPD 2021 · pp. 111–114</div>
- <p class="finding"><span class="en">The study uses changes in a swimmer’s body pose to identify signs of drowning in a pool.</span><span class="zh">透過泳者在水中的肢體姿態變化，辨識可能的溺水跡象。</span></p>
- <div class="resources"><a href="https://doi.org/10.1109/SNPD51163.2021.9704884"><span class="en">Paper</span><span class="zh">論文</span></a><a href="https://github.com/JianJiaXian/DrownAI"><span class="en">Code &amp; demo</span><span class="zh">程式碼與實測</span></a><button data-cite="swimmers">BibTeX</button><template id="bib-swimmers">@inproceedings{jian2021swimmers,
+ <p class="finding"><span class="en">A recurrent network used OpenPose joint trajectories to recognize simulated drowning, achieving an F1 score of 0.79 for the drowning class.</span><span class="zh">以 OpenPose 擷取關節軌跡，再由循環神經網路辨識模擬溺水動作。溺水類別的 F1 分數為 0.79。</span></p>
+ <div class="resources"><a href="https://doi.org/10.1109/SNPD51163.2021.9704884"><span class="en">Paper</span><span class="zh">論文</span></a><a href="https://github.com/JianJiaXian/DrownAI"><span class="en">Code &amp; demo</span><span class="zh">程式碼與實測</span></a><button data-image="swimmers"><span class="en">Paper figure</span><span class="zh">論文原圖</span></button><button data-approach="swimmers"><span class="en">Pipeline</span><span class="zh">辨識流程</span></button><button data-cite="swimmers">BibTeX</button><template id="bib-swimmers">@inproceedings{jian2021swimmers,
   title = {{Deep Learning Used to Recognition Swimmers Drowning}},
   author = {Jia-Xian Jian and Chuin-Mu Wang},
   booktitle = {IEEE/ACIS International Conference on Software Engineering, Artificial Intelligence, Networking and Parallel/Distributed Computing},
@@ -306,7 +310,8 @@
   pages = {111--114},
   doi = {10.1109/SNPD51163.2021.9704884},
   url = {https://doi.org/10.1109/SNPD51163.2021.9704884}
-}</template></div></div>
+}</template><button aria-expanded="false" aria-controls="summary-swimmers" data-info="swimmers"><span class="en">Study details</span><span class="zh">研究詳情</span></button></div></div>
+ <div class="summary" id="summary-swimmers" hidden><h4><span class="en">How well did pose tracking distinguish simulated drowning from ordinary swimming?</span><span class="zh">透過姿態追蹤，能多準確地區分模擬溺水和一般游泳動作？</span></h4><p><span class="en">For the drowning class, the study reports precision of 0.98 and recall of 0.67 (Table IV). Air bubbles can obscure body joints, and some swimming motions can resemble the simulated actions.</span><span class="zh">依表 4，溺水類別的精確率為 0.98，召回率為 0.67。氣泡可能遮住身體關節，部分一般游泳動作也可能與模擬溺水相似。</span></p></div>
 </article>
 <h2 id="poster-heading"><span class="en">Non-archival workshop poster</span><span class="zh">工作坊海報（未收錄於論文集）</span></h2>
 <article class="paper" id="bsmad" data-topics="medical multimodal anomaly" data-first="no" tabindex="-1">

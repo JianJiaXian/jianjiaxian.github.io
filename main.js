@@ -80,7 +80,7 @@ function setLanguage(zh) {
     const img = button.querySelector('img');
     img.alt = t(img.dataset.en, img.dataset.zh);
     button.setAttribute('aria-label', t('View image. ', '檢視圖片。') + img.alt);
-    button.title = t('View image and source', '查看圖片與來源');
+    button.title = t('Enlarge image', '放大圖片');
   }
   for (const button of $$('[data-photo]')) {
     button.setAttribute('aria-label', t('View photo from ', '查看會議照片 ') + button.dataset.photo.toUpperCase() + ' 2026');
@@ -120,7 +120,6 @@ document.addEventListener('click', event => {
     navigate();
   }
 });
-if (location.hash) navigate();
 
 const nav = $$('nav a[href^="#"]');
 function markSection() {
@@ -149,31 +148,53 @@ $$('[data-info]').forEach(b => {
 function show(heading, node) {
   $('#viewer-title').textContent = heading;
   content.replaceChildren(node);
-  viewer.showModal();
+  if (!viewer.open) viewer.showModal();
+  else $('#close').focus({preventScroll:true});
   viewer.scrollTop = 0;
 }
 const captions = {
   miccai: ['MICCAI 2026, Strasbourg, France', 'MICCAI 2026，法國史特拉斯堡'],
   cvpr: ['CVPR 2026, Denver, Colorado', 'CVPR 2026，美國丹佛'],
+  swimmers: ['Underwater recognition results · Fig. 7', '水下動作辨識結果 · 圖 7'],
   lpt: ['Vocal cord tracking · Fig. 3','聲帶追蹤比較 · 圖 3'],
-  rowavemed: ['RoWaveMed architecture','RoWaveMed 模型架構'],
-  medirely: ['MediRely training and inference','MediRely 訓練與推論'],
-  jpathgene: ['JPathGene architecture','JPathGene 模型架構'],
-  agreement: ['Clinician–AI agreement across age groups','各年齡層的醫師與 AI 判讀一致性']
 };
 $$('[data-image], [data-photo]').forEach(b => {
   b.onclick = () => {
     const img = new Image();
-    img.src = b.dataset.photo ? b.querySelector('img').src :
-      b.dataset.image === 'lpt' ? 'figures/lpt-results.webp' : 'assets/' + b.dataset.image + '.webp';
+    img.src = b.dataset.photo ? b.querySelector('img').src : 'figures/' + b.dataset.image + '-results.webp';
     img.alt = t(...captions[b.dataset.photo || b.dataset.image]);
     show(img.alt, img);
   };
 });
-$$('[data-view]').forEach(button => {
-  button.onclick = () => {
+function showMethod(button) {
+  const image = new Image();
+  const data = button.dataset;
+  const title = t(data.name, data.nameZh);
+  image.src = data.method;
+  image.alt = title;
+  const figure = document.createElement('figure');
+  const actions = document.createElement('figcaption');
+  const inspect = document.createElement('a');
+  inspect.href = image.src;
+  inspect.target = '_blank';
+  inspect.rel = 'noopener';
+  inspect.textContent = t('Full size ↗', '原始尺寸 ↗');
+  const results = document.createElement('button');
+  results.className = 'copy';
+  results.textContent = button.classList.contains('method-cover') ?
+    button.closest('article').querySelector('[data-observations] ' + t('.en','.zh')).textContent :
+    (button.querySelector('[data-gif]') ? t('Watch demo', '觀看動態展示') : t('View examples', '檢視案例'));
+  results.onclick = () => showObservations(button);
+  actions.append(inspect, results);
+  figure.append(image, actions);
+  show(title + t(' · Fig. ', ' · 圖 ') + data.fig, figure);
+}
+function showObservations(button) {
     const img = button.querySelector('img').cloneNode();
-    const heading = img.alt;
+    img.removeAttribute('height');
+    img.removeAttribute('width');
+    const heading = button.classList.contains('method-cover') ?
+      button.closest('article').querySelector('[data-observations] ' + t('.en','.zh')).textContent : img.alt;
     const figure = document.createElement('figure');
     const caption = document.createElement('figcaption');
     const note = document.createElement('span');
@@ -190,16 +211,49 @@ $$('[data-view]').forEach(button => {
     img.alt = context;
     caption.append(note);
     figure.append(img, caption);
+    if (button.dataset.method) {
+      const method = document.createElement('button');
+      method.className = 'copy';
+      method.textContent = t(button.dataset.name, button.dataset.nameZh);
+      method.onclick = () => showMethod(button);
+      caption.append(method);
+    }
     if (img.dataset.gif) {
       figure.className = 'animated';
       const toggle = document.createElement('button');
       toggle.className = 'motion';
       caption.append(toggle);
     }
+    if (button.dataset.view === 'swimmers') {
+      const controls = document.createElement('div');
+      controls.className = 'angles';
+      const front = [img.dataset.still, img.dataset.gif];
+      const side = ['figures/swimmers-side.webp', 'figures/swimmers-side.gif'];
+      for (const [i, sources] of [front, side].entries()) {
+        const angle = document.createElement('button');
+        angle.textContent = i === 0 ? t('Front view','正面') : t('Side view','側面');
+        angle.setAttribute('aria-pressed', String(i === 0));
+        angle.onclick = () => {
+          for (const other of controls.children) other.setAttribute('aria-pressed', String(other === angle));
+          [img.dataset.still, img.dataset.gif] = sources;
+          updateMotion();
+        };
+        controls.append(angle);
+      }
+      figure.insertBefore(controls, caption);
+    }
     if (['gear','capsule','engraving'].includes(button.dataset.view)) figure.className = 'photo';
     show(heading, figure);
     updateMotion();
-  };
+}
+$$('[data-view]').forEach(button => {
+  button.onclick = () => button.classList.contains('method-cover') ? showMethod(button) : showObservations(button);
+});
+$$('[data-approach]').forEach(b => {
+  b.onclick = () => showMethod(b.closest('article').querySelector('[data-view]'));
+});
+$$('[data-observations]').forEach(b => {
+  b.onclick = () => showObservations(b.closest('article').querySelector('[data-view]'));
 });
 $$('[data-cite]').forEach(b => {
   b.onclick = () => {
@@ -230,3 +284,5 @@ $$('[data-cite]').forEach(b => {
 $('#close').onclick = () => viewer.close();
 viewer.onclick = event => { if (event.target === viewer) viewer.close(); };
 viewer.onclose = () => content.replaceChildren();
+// Linked study details need their expand handlers before the first navigation.
+if (location.hash) navigate();

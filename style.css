@@ -83,7 +83,7 @@ html[lang=zh-Hant] .finding { line-height:1.7 }
 .columns span { flex:1; text-align:center }
 .figure:hover .caption,.figure:focus-visible .caption { color:var(--link); text-decoration:underline; text-underline-offset:2px }
 #engraving .figure img { max-height:185px }
-#capsule .figure img { max-height:192px }
+#capsule .figure img { max-height:220px }
 #anomaly .figure img, #pediatric .figure img { max-height:198px }
 #viewer-content .credit { font-size:.9rem; display:block; margin-top:.44rem; width:fit-content }
 .figure::after { content:"+"; position:absolute; right:5px; top:5px; line-height:22px; width:22px; border-radius:50%; background:white; color:var(--link); font-size:1.1rem; opacity:0 }
@@ -206,3 +206,14 @@ figcaption span { flex:1 1 15rem }
   .paper { grid-template-columns:22% 1fr; display:grid }
   .intro { margin-bottom:1rem }
 }
+
+.angles { display:flex; flex-wrap:wrap; justify-content:center; gap:1.5rem; padding-top:12px; font-size:.95rem }
+.angles button { padding:4px 0; color:var(--muted); border-bottom:2px solid transparent }
+.angles button[aria-pressed=true] { color:var(--link); border-bottom-color:currentColor; font-weight:600 }
+
+.method-cover { padding:3px 0 0 }
+.method-cover .caption { padding-top:.55rem }
+#viewer-content figure .copy { font-size:.94rem }
+#pediatric .method-cover img { max-height:220px }
+#viewer-content figure.animated img { aspect-ratio:auto }
+#viewer-content img { height:auto }
