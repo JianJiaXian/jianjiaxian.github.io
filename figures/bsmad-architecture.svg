@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="912" height="546" viewBox="0 0 912 546" role="img" aria-labelledby="title desc">
+  <title id="title">BSMAD dual-encoder architecture</title>
+  <desc id="desc">CLIP alone produces the image-level score. The pixel-level branch combines CLIP patch features with weakly weighted, spatially aligned DINOv3 features to produce an anomaly map. The drawings are schematic.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto">
+      <path fill="#3b576c" d="M0 0 10 5 0 10Z"/>
+    </marker>
+    <pattern id="patches" width="23" height="23" patternUnits="userSpaceOnUse">
+      <rect width="23" height="23" fill="none" stroke="white" stroke-width="2.6"/>
+    </pattern>
+    <g id="tokens">
+      <path d="m0 0 57-10v57L0 57Z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M19-3V54M38-7V50M0 19l57-10M0 38l57-10" stroke="#fff" stroke-width="2.4"/>
+    </g>
+    <g id="features">
+      <use href="#tokens" opacity=".3"/>
+      <use href="#tokens" x="15" y="4" opacity=".55"/>
+      <use href="#tokens" x="30" y="8"/>
+    </g>
+    <radialGradient id="density" cx=".61" cy=".43" r=".59">
+      <stop offset="0" stop-color="#e98928"/><stop offset=".2" stop-color="#ffd078"/>
+      <stop offset=".44" stop-color="#92d5c2"/><stop offset=".85" stop-color="#4e86a4"/><stop offset="1" stop-color="#376283"/>
+    </radialGradient>
+    <style>
+      text{font-family:Arial,Helvetica,sans-serif;text-anchor:middle;fill:#213d53;font-size:30px;font-weight:600}
+      .name{font-size:38px;font-weight:bold}
+      .sub{font-size:27px;font-weight:400;fill:#37576c}
+      .wire,.arrow{fill:none;stroke:#3b576c;stroke-width:5;stroke-linejoin:round}
+      .arrow{marker-end:url(#arr)}
+    </style>
+  </defs>
+  <rect width="912" height="546" fill="#fff"/>
+  <!-- One image feeds both encoders. -->
+  <g transform="translate(6 197)">
+    <rect x="16" y="-16" width="114" height="114" rx="4" fill="#e5edf2" stroke="#859cac" stroke-width="3"/>
+    <rect x="8" y="-8" width="114" height="114" rx="4" fill="#e5edf2" stroke="#859cac" stroke-width="3"/>
+    <rect width="115" height="115" fill="#d8e4ea"/>
+    <path d="M0 42L48 0H115V42L33 115H0Z" fill="#a4bac8"/>
+    <path d="M0 93L54 36L115 103V115H0Z" fill="#708fa5"/>
+    <rect width="115" height="115" fill="url(#patches)" stroke="#476980" stroke-width="3"/>
+    <text x="61" y="161">Image</text>
+  </g>
+  <path class="wire" d="M138 255H174"/>
+  <path class="arrow" d="M174 255V121H215"/>
+  <path class="arrow" d="M174 255V415H215"/>
+  <circle cx="174" cy="255" r="7" fill="#3b576c"/>
+  <!-- The global path has no DINOv3 contribution. -->
+  <rect x="226" y="17" width="236" height="207" rx="16" fill="#eaf3fc" stroke="#6398c6" stroke-width="3"/>
+  <use href="#features" x="300" y="45" color="#347aca"/>
+  <text x="344" y="158" class="name" style="fill:#1e568e">CLIP</text>
+  <text x="344" y="199" class="sub">Semantics</text>
+  <path class="arrow" d="M463 121H722"/>
+  <text x="593" y="97" class="sub">CLIP only</text>
+  <g transform="translate(742 43)">
+    <rect x="0" y="0" width="158" height="118" rx="10" stroke="#89accb" fill="#f2f7fc" stroke-width="3"/>
+    <path d="M22 77C40 77 50 65 66 43S92 15 112 47S128 71 137 75V80H22Z" fill="#b8d6f4"/>
+    <path d="M22 77C40 77 50 65 66 43S92 15 112 47S128 71 137 75" stroke="#3177b5" stroke-width="5" fill="none"/>
+    <path d="M20 92H138" stroke="#6c8ca5" stroke-width="4" stroke-linecap="round"/>
+    <path d="M103 32V87" stroke="#315b80" stroke-width="3" stroke-dasharray="5 5"/>
+    <circle cx="103" cy="92" r="8" fill="#275f96"/>
+    <text x="79" y="158">Image</text>
+    <text x="79" y="192">score</text>
+  </g>
+  <!-- The local path adds aligned structural tokens before scoring patches. -->
+  <rect x="226" y="312" width="236" height="207" rx="16" fill="#e4f5f1" stroke="#4aa496" stroke-width="3"/>
+  <use href="#features" x="300" y="340" color="#198c7e"/>
+  <text x="344" y="453" class="name" style="fill:#076b61">DINOv3</text>
+  <text x="344" y="494" class="sub">Structure</text>
+  <path class="arrow" d="M344 225V267H602V336"/>
+  <text x="504" y="250" class="sub">Patches</text>
+  <path class="arrow" d="M463 445H590Q602 445 602 433V410"/>
+  <text class="sub" x="566" y="488">Align &amp; scale</text>
+  <circle cx="602" cy="375" r="31" fill="#fff1d9" stroke="#c7812b" stroke-width="4"/>
+  <path d="M602 360V390M587 375H617" stroke="#a3631d" stroke-width="6" stroke-linecap="round"/>
+  <path class="arrow" d="M634 375H724"/>
+  <text x="528" y="335" style="fill:#965b16;font-size:27px">Fusion</text>
+  <g transform="translate(752 304)">
+    <rect width="138" height="138" rx="4" fill="url(#density)"/>
+    <rect width="138" height="138" fill="url(#patches)" stroke="#51728b" stroke-width="2.5" opacity=".8"/>
+    <text x="69" y="181">Anomaly</text>
+    <text x="69" y="215">map</text>
+  </g>
+</svg>
